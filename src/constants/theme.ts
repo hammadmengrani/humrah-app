@@ -10,10 +10,15 @@ export const colors = {
   white: '#FFFFFF',
   textPrimary: '#111827',
   textSecondary: '#6B7280',
+  ratingStar: '#E5A100',
   border: '#E5E7EB',
   inputBackground: '#F9FAFB',
   disabledBackground: '#D1D5DB',
   disabledText: '#FFFFFF',
+  danger: '#DC2626',
+  dangerSoft: '#FEE2E2',
+  warning: '#D97706',
+  warningSoft: '#FEF3C7',
   shadow: '#111827',
 } as const;
 

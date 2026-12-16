@@ -5,6 +5,18 @@ export interface CustomerContactDetails {
   address: string;
 }
 
+export type BookingMode = 'instant' | 'scheduled';
+export type CartMode = BookingMode | 'recurring';
+
+export type TimeOfDay = 'Morning' | 'Afternoon' | 'Evening';
+
+export interface BookingSchedule {
+  address: string;
+  mode: BookingMode;
+  day: string;
+  slot: string;
+}
+
 export const staticCustomerDetails: CustomerContactDetails = {
   name: 'Hammad',
   phone: '+92 300 000 0000',

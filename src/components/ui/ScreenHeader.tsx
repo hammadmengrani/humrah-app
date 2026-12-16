@@ -14,9 +14,15 @@ export interface ScreenHeaderProps {
   title: string;
   onBack?: () => void;
   style?: StyleProp<ViewStyle>;
+  subtitle?: string;
 }
 
-export const ScreenHeader = ({ title, onBack, style }: ScreenHeaderProps) => {
+export const ScreenHeader = ({
+  title,
+  onBack,
+  style,
+  subtitle,
+}: ScreenHeaderProps) => {
   const insets = useSafeAreaInsets();
 
   return (
@@ -34,9 +40,16 @@ export const ScreenHeader = ({ title, onBack, style }: ScreenHeaderProps) => {
       ) : (
         <View style={styles.backPlaceholder} />
       )}
-      <Text style={styles.title} numberOfLines={1}>
-        {title}
-      </Text>
+      <View style={styles.titleBlock}>
+        <Text style={styles.title} numberOfLines={1}>
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text style={styles.subtitle} numberOfLines={1}>
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
       <View style={styles.backPlaceholder} />
     </View>
   );
@@ -65,11 +78,21 @@ const styles = StyleSheet.create({
   backPlaceholder: {
     width: 36,
   },
+  titleBlock: {
+    flex: 1,
+    paddingHorizontal: theme.spacing.sm,
+  },
   title: {
     color: theme.colors.textPrimary,
-    flex: 1,
     fontSize: 17,
     fontWeight: '600',
+    textAlign: 'center',
+  },
+  subtitle: {
+    color: theme.colors.textSecondary,
+    fontSize: theme.typography.caption.fontSize,
+    lineHeight: theme.typography.caption.lineHeight,
+    marginTop: 1,
     textAlign: 'center',
   },
   pressed: {

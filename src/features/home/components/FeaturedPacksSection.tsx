@@ -16,6 +16,7 @@ import type { FeaturedPack } from '../types';
 
 export interface FeaturedPacksSectionProps {
   addedPackIds: ReadonlySet<string>;
+  onPackPress?: (packId: string) => void;
   onTogglePack: (packId: string) => void;
   packs: FeaturedPack[];
   style?: StyleProp<ViewStyle>;
@@ -23,6 +24,7 @@ export interface FeaturedPacksSectionProps {
 
 export const FeaturedPacksSection = ({
   addedPackIds,
+  onPackPress,
   onTogglePack,
   packs,
   style,
@@ -47,7 +49,16 @@ export const FeaturedPacksSection = ({
           const isAdded = addedPackIds.has(pack.id);
 
           return (
-            <View key={pack.id} style={styles.pack}>
+            <Pressable
+              key={pack.id}
+              accessibilityLabel={`View ${pack.title} details`}
+              accessibilityRole="button"
+              onPress={onPackPress ? () => onPackPress(pack.id) : undefined}
+              style={({ pressed }) => [
+                styles.pack,
+                pressed && styles.packPressed,
+              ]}
+            >
               <View style={styles.photoWrap}>
                 <Image resizeMode="cover" source={pack.image} style={styles.photo} />
                 <View style={styles.newBadge}>
@@ -85,7 +96,7 @@ export const FeaturedPacksSection = ({
                   <Text style={styles.durationText}>{pack.duration}</Text>
                 </View>
               </View>
-            </View>
+            </Pressable>
           );
         })}
       </ScrollView>
@@ -180,6 +191,9 @@ const styles = StyleSheet.create({
   },
   addedText: {
     color: theme.colors.white,
+  },
+  packPressed: {
+    opacity: 0.92,
   },
   pressed: {
     opacity: 0.78,

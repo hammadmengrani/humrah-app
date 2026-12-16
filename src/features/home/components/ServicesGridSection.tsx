@@ -7,6 +7,7 @@ import { ServiceCard } from './ServiceCard';
 
 export interface ServicesGridSectionProps {
   addedServiceIds: ReadonlySet<string>;
+  onServicePress?: (serviceId: string) => void;
   onToggleService: (serviceId: string) => void;
   services: HomeService[];
   style?: StyleProp<ViewStyle>;
@@ -14,6 +15,7 @@ export interface ServicesGridSectionProps {
 
 export const ServicesGridSection = ({
   addedServiceIds,
+  onServicePress,
   onToggleService,
   services,
   style,
@@ -33,6 +35,7 @@ export const ServicesGridSection = ({
             key={service.id}
             isAdded={addedServiceIds.has(service.id)}
             onAdd={onToggleService}
+            onPress={onServicePress}
             service={service}
           />
         ))}

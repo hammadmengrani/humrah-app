@@ -1,8 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, Image, StyleSheet, Text, View } from 'react-native';
 
-import { BrandLogo } from '@/components/ui/BrandLogo';
 import { theme } from '@/constants/theme';
 
 export const SplashScreenContent = () => {
@@ -32,7 +31,12 @@ export const SplashScreenContent = () => {
     <View style={styles.container}>
       <StatusBar style="light" />
       <View style={styles.brandBlock}>
-        <BrandLogo color={theme.colors.white} />
+        <Image
+          accessibilityLabel="Caring Hands House logo"
+          resizeMode="contain"
+          source={require('../../../../assets/caring-hands-logo.png')}
+          style={styles.logo}
+        />
         <Text style={styles.tagline}>Home help, made simple.</Text>
       </View>
 
@@ -69,6 +73,11 @@ const styles = StyleSheet.create({
   },
   brandBlock: {
     alignItems: 'center',
+  },
+  logo: {
+    aspectRatio: 1,
+    maxWidth: 260,
+    width: '58%',
   },
   tagline: {
     color: 'rgba(255, 255, 255, 0.86)',

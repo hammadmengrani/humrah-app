@@ -16,6 +16,7 @@ import type { HomeService } from '../types';
 export interface ServiceCardProps {
   isAdded: boolean;
   onAdd: (serviceId: string) => void;
+  onPress?: (serviceId: string) => void;
   service: HomeService;
   style?: StyleProp<ViewStyle>;
 }
@@ -23,15 +24,25 @@ export interface ServiceCardProps {
 export const ServiceCard = ({
   isAdded,
   onAdd,
+  onPress,
   service,
   style,
 }: ServiceCardProps) => {
   return (
-    <View style={[styles.container, style]}>
+    <Pressable
+      accessibilityLabel={`View ${service.title} details`}
+      accessibilityRole="button"
+      onPress={onPress ? () => onPress(service.id) : undefined}
+      style={({ pressed }) => [
+        styles.container,
+        pressed && styles.cardPressed,
+        style,
+      ]}
+    >
       <View style={styles.photoWrap}>
         <Image resizeMode="cover" source={service.image} style={styles.photo} />
         <View style={styles.rating}>
-          <Ionicons color="#E5A100" name="star" size={10} />
+          <Ionicons color={theme.colors.ratingStar} name="star" size={10} />
           <Text numberOfLines={1} style={styles.ratingText}>{service.rating}</Text>
         </View>
         <Pressable
@@ -61,7 +72,7 @@ export const ServiceCard = ({
           Rs. {service.originalPrice.toLocaleString('en-PK')}
         </Text>
       </View>
-    </View>
+    </Pressable>
   );
 };
 
@@ -120,6 +131,9 @@ const styles = StyleSheet.create({
   },
   addedButton: {
     backgroundColor: theme.colors.primary,
+  },
+  cardPressed: {
+    opacity: 0.92,
   },
   pressed: {
     opacity: 0.78,

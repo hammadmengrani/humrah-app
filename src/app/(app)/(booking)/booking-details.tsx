@@ -1,26 +1,56 @@
-import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { BookingDetailsScreen } from '@/features/home/components/BookingDetailsScreen';
+import { useCart } from '@/features/home/hooks/useCart';
 
 export default function BookingDetailsRoute() {
-  const { durationMinutes, serviceId } = useLocalSearchParams<{
+  const {
+    address,
+    bookingMode: modeParam,
+    day,
+    durationMinutes,
+    serviceId,
+    slot,
+  } = useLocalSearchParams<{
+    address?: string;
+    bookingMode?: string;
+    day?: string;
     durationMinutes?: string;
     serviceId?: string;
+    slot?: string;
   }>();
+  const { addedIds } = useCart();
+  const bookingMode = bookingModeParam(modeParam);
+  const cartServiceIds = Array.from(addedIds);
+  const serviceIds =
+    cartServiceIds.length > 0 ? cartServiceIds : serviceId ? [serviceId] : [];
 
   return (
     <BookingDetailsScreen
+      bookingMode={bookingMode}
+      address={address ?? ''}
       durationMinutes={Number(durationMinutes) || 60}
+      day={day ?? 'Today'}
       onBack={() => router.back()}
-      onConfirm={() => {
-        Alert.alert(
-          'Request confirmed',
-          'Your instant service request is ready. This preview does not submit a real booking.',
-          [{ text: 'View bookings', onPress: () => router.replace('/(app)/bookings') }],
-        );
-      }}
-      serviceId={serviceId ?? ''}
+      onProceedToPayment={(totalAmount) =>
+        router.push({
+          pathname: '/(app)/(booking)/payment-options',
+          params: {
+            address: address ?? '',
+            amount: String(totalAmount),
+            bookingMode,
+            day: day ?? 'Today',
+            serviceCount: String(serviceIds.length),
+            serviceIds: serviceIds.join(','),
+            slot: slot ?? 'As soon as possible',
+          },
+        })
+      }
+      serviceIds={serviceIds}
+      slot={slot ?? 'As soon as possible'}
     />
   );
 }
+
+const bookingModeParam = (mode?: string): 'instant' | 'scheduled' =>
+  mode === 'scheduled' ? 'scheduled' : 'instant';
