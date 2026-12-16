@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -61,9 +61,10 @@ const FlowingImageRow = ({
   tileWidth,
 }: FlowingImageRowProps) => {
   const period = tileWidth * images.length + ROW_GAP * images.length;
-  const translateX = useRef(
+  const [translateX] = useState(
+    () =>
     new Animated.Value(direction === 'left' ? 0 : -period),
-  ).current;
+  );
 
   useEffect(() => {
     if (tileWidth === 0) {

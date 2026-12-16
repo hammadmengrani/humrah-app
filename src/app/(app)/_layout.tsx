@@ -30,7 +30,7 @@ export default function AppLayout() {
           title: 'Home',
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              color={color}
+              color={focused ? theme.colors.primary : theme.colors.textSecondary}
               name={focused ? 'home' : 'home-outline'}
               size={size}
             />
@@ -43,7 +43,7 @@ export default function AppLayout() {
           title: 'Bookings',
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              color={color}
+              color={focused ? theme.colors.primary : theme.colors.textSecondary}
               name={focused ? 'calendar' : 'calendar-outline'}
               size={size}
             />
@@ -56,11 +56,18 @@ export default function AppLayout() {
           title: 'Money',
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
-              color={color}
+              color={focused ? theme.colors.primary : theme.colors.textSecondary}
               name={focused ? 'wallet' : 'wallet-outline'}
               size={size}
             />
           ),
+        }}
+      />
+      <Tabs.Screen
+        name="(booking)"
+        options={{
+          href: null,
+          tabBarStyle: { display: 'none' },
         }}
       />
     </Tabs>

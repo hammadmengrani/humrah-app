@@ -43,7 +43,7 @@ export const HomeScreen = () => {
           onRewardsPress={() => router.push('/(auth)/referral')}
         />
         <QuickActionCards
-          onInstantPress={() => router.push('/(app)/bookings')}
+          onInstantPress={() => router.push('/(app)/(booking)/instant-service')}
           onSchedulePress={() => router.push('/(app)/bookings')}
           style={styles.quickActions}
         />
